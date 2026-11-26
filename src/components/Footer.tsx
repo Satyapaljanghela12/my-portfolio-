@@ -11,7 +11,7 @@ export default function Footer() {
         
         <div className="text-center md:text-left">
           <a href="#" className="text-xl font-bold tracking-tighter inline-block mb-2">
-            S<span className="text-accent">J</span>.
+            S<span className="text-accent shimmer-line" style={{WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', background:'linear-gradient(90deg,var(--accent),#60a5fa,var(--accent))', backgroundSize:'200% auto', animation:'shimmer-move 3s linear infinite'}}>J</span>.
           </a>
           <p className="text-sm text-foreground/60">
             Building scalable web applications.

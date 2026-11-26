@@ -6,7 +6,9 @@ import { Terminal, Code2, Cpu } from "lucide-react";
 
 export default function About() {
   return (
-    <section id="about" className="py-24 bg-background">
+    <section id="about" className="py-24 bg-background relative overflow-hidden">
+      {/* Ambient gradient blob */}
+      <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-accent/5 dark:bg-accent/10 blur-[80px] pointer-events-none" />
       <div className="container mx-auto px-6 md:px-12">
         
         <motion.div 
@@ -19,7 +21,7 @@ export default function About() {
           <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-foreground mb-4">
             About Me
           </h2>
-          <div className="w-20 h-1 bg-accent rounded-full"></div>
+          <div className="w-20 h-1 shimmer-line"></div>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -49,7 +51,7 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="relative h-96 rounded-2xl bg-white dark:bg-gray-soft border border-gray-medium/50 overflow-hidden group flex items-center justify-center shadow-sm"
+            className="relative h-96 rounded-2xl bg-white dark:bg-gray-soft border border-gray-medium/50 overflow-hidden group flex items-center justify-center shadow-sm glow-card"
           >
             {/* Image representing a developer coding */}
             <Image 

@@ -34,7 +34,7 @@ export default function Contact() {
           <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-foreground mb-4">
             Get In Touch
           </h2>
-          <div className="w-20 h-1 bg-accent rounded-full mx-auto"></div>
+          <div className="w-20 h-1 shimmer-line mx-auto"></div>
           <p className="mt-6 text-foreground/60 max-w-2xl mx-auto">
             Have a project in mind or want to discuss scalable systems? I'd love to hear from you.
           </p>

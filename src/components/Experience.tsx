@@ -39,12 +39,17 @@ export default function Experience() {
           <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-foreground mb-4">
             Experience & Achievements
           </h2>
-          <div className="w-20 h-1 bg-accent rounded-full mx-auto md:mx-0"></div>
+          <div className="w-20 h-1 shimmer-line mx-auto md:mx-0"></div>
         </motion.div>
 
         <div className="max-w-4xl mx-auto md:mx-0 relative">
-          {/* Vertical Line */}
-          <div className="absolute left-8 md:left-10 top-0 bottom-0 w-px bg-gray-medium/80 dark:bg-gray-medium"></div>
+          {/* Vertical Line with gradient */}
+          <div 
+            className="absolute left-8 md:left-10 top-0 bottom-0 w-px"
+            style={{
+              background: 'linear-gradient(to bottom, var(--accent), var(--gray-medium) 50%, var(--accent))'
+            }}
+          />
 
           <div className="space-y-12">
             {EXPERIENCES.map((exp, index) => (
@@ -65,7 +70,7 @@ export default function Experience() {
                 </motion.div>
 
                 {/* Content Card */}
-                <div className="bg-background dark:bg-gray-medium rounded-2xl p-6 md:p-8 border border-gray-medium/50 shadow-sm hover:shadow-md transition-shadow group">
+                <div className="bg-background dark:bg-gray-medium rounded-2xl p-6 md:p-8 border border-gray-medium/50 shadow-sm hover:shadow-md transition-all duration-300 group glow-card">
                   <div className="flex flex-col md:flex-row md:items-center justify-between mb-2 gap-2">
                     <h3 className="text-xl font-bold text-foreground group-hover:text-foreground/80 transition-colors">
                       {exp.title}

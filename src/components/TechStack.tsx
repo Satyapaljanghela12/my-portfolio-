@@ -3,18 +3,29 @@
 import { motion } from "framer-motion";
 
 const TECHNOLOGIES = [
+  // Frontend
   { name: "React.js", category: "Frontend" },
   { name: "Next.js", category: "Frontend" },
+  { name: "HTML5/CSS3", category: "Frontend" },
+  // Languages
   { name: "JavaScript", category: "Language" },
   { name: "TypeScript", category: "Language" },
-  { name: "HTML5/CSS3", category: "Frontend" },
+  // Backend
   { name: "Node.js", category: "Backend" },
   { name: "Express.js", category: "Backend" },
+  // Databases
   { name: "MongoDB", category: "Database" },
   { name: "MySQL", category: "Database" },
+  // Web Dev
   { name: "REST APIs", category: "Web Dev" },
   { name: "WebSocket.io", category: "Web Dev" },
-  { name: "Cloud Deploy", category: "Vercel, Netlify, AWS" },
+  // DevOps & Infra
+  { name: "Docker", category: "DevOps" },
+  { name: "AWS", category: "DevOps" },
+  { name: "Linux", category: "DevOps" },
+  { name: "Networking", category: "DevOps" },
+  { name: "CI/CD", category: "DevOps" },
+  // Additional
   { name: "AI Automation", category: "Additional" },
 ];
 
@@ -56,7 +67,7 @@ export default function TechStack() {
           <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-foreground mb-4">
             Tech Stack
           </h2>
-          <div className="w-20 h-1 bg-accent rounded-full mx-auto"></div>
+          <div className="w-20 h-1 shimmer-line mx-auto"></div>
           <p className="mt-6 text-foreground/60 max-w-2xl mx-auto">
             My primary toolkit for building scalable, high-performance web applications.
           </p>

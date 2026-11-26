@@ -39,7 +39,7 @@ export default function Services() {
           <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-foreground mb-4">
             Services
           </h2>
-          <div className="w-20 h-1 bg-accent rounded-full mx-auto"></div>
+          <div className="w-20 h-1 shimmer-line mx-auto"></div>
           <p className="mt-6 text-foreground/60 max-w-2xl mx-auto">
             Leveraging modern web technologies and AI integrations to build scalable software solutions.
           </p>
@@ -53,7 +53,7 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group bg-gray-soft dark:bg-gray-soft/50 rounded-2xl p-8 border border-gray-medium/50 hover:border-black/60 dark:hover:border-white/40 hover:shadow-2xl hover:shadow-black/10 dark:hover:shadow-blue-500/20 hover:-translate-y-2 transition-all duration-500"
+              className="group bg-gray-soft dark:bg-gray-soft/50 rounded-2xl p-8 border border-gray-medium/50 hover:border-black/60 dark:hover:border-white/40 hover:shadow-2xl hover:shadow-black/10 dark:hover:shadow-blue-500/20 hover:-translate-y-2 transition-all duration-500 glow-card"
             >
               <div className="mb-6 p-4 bg-background dark:bg-gray-medium rounded-full w-fit shadow-sm group-hover:-translate-y-2 transition-transform duration-300">
                 {service.icon}

@@ -24,18 +24,47 @@ const PROJECTS = [
   },
   {
     id: 3,
-    title: "Voice Assistant Chatbot",
-    description: "Developed a voice enabled chatbot using Web Speech API supporting multiple voice commands. Achieved ~95% speech recognition accuracy through optimized audio handling.",
-    imageColor: "from-purple-500/20 to-pink-500/20",
-    tags: ["HTML", "CSS", "JavaScript", "Web Speech API"],
+    title: "Support AI",
+    description: "Built an AI-powered customer support system with intelligent ticket routing, automated responses, and real-time agent assistance using NLP for query understanding.",
+    imageColor: "from-violet-500/20 to-purple-500/20",
+    tags: ["React.js", "Node.js", "OpenAI API", "MongoDB"],
     github: "#",
     live: "#"
-  }
+  },
+  {
+    id: 4,
+    title: "Rescue Routes",
+    description: "Build a kinder path for every stray, injured, and abandoned life. Rescue Routes pairs urgent rescue, treatment, and shelter support with a warmer, people-first movement for animal welfare.",
+    imageColor: "from-red-500/20 to-orange-500/20",
+    tags: ["Next.js", "WebSocket.io", "Maps API", "Node.js"],
+    github: "#",
+    live: "#"
+  },
+  {
+    id: 5,
+    title: "TrustChain",
+    description: "Built a blockchain-based trust and verification platform enabling tamper-proof document verification, decentralized identity management, and transparent audit trails.",
+    imageColor: "from-amber-500/20 to-yellow-500/20",
+    tags: ["React.js", "Solidity", "Web3.js", "Node.js"],
+    github: "#",
+    live: "#"
+  },
+  {
+    id: 6,
+    title: "School Management System — WesFoundation",
+    description: "Developed a comprehensive school management platform for WesFoundation covering student enrollment, attendance tracking, grade management, and parent communication portals.",
+    imageColor: "from-cyan-500/20 to-teal-500/20",
+    tags: ["React.js", "Node.js", "Express.js", "MySQL"],
+    github: "#",
+    live: "#"
+  },
 ];
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 bg-background">
+    <section id="projects" className="py-24 bg-background relative overflow-hidden">
+      {/* Ambient blob */}
+      <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-blue-500/5 dark:bg-blue-500/10 blur-[100px] pointer-events-none" />
       <div className="container mx-auto px-6 md:px-12">
         
         <motion.div 
@@ -48,7 +77,7 @@ export default function Projects() {
           <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-foreground mb-4">
             Featured Projects
           </h2>
-          <div className="w-20 h-1 bg-accent rounded-full"></div>
+          <div className="w-20 h-1 shimmer-line"></div>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
