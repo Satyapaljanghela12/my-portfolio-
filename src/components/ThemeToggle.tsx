@@ -1,45 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
-
 export default function ThemeToggle() {
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    // Check initial theme
-    const theme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    
-    if (theme === "dark" || (!theme && prefersDark)) {
-      setIsDark(true);
-      document.documentElement.classList.add("dark");
+  function changeTheme() {
+    const light = document.documentElement.classList.toggle("light");
+    try {
+      localStorage.setItem("theme", light ? "light" : "dark");
+    } catch {
+      // Theme changes still work when storage is disabled.
     }
-  }, []);
+  }
 
-  const toggleTheme = () => {
-    if (isDark) {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-      setIsDark(false);
-    } else {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-      setIsDark(true);
+  function toggle() {
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      changeTheme();
+      return;
     }
-  };
+    const root = document.documentElement;
+    root.classList.add("changing-theme");
+    document.startViewTransition(changeTheme).finished.finally(() => root.classList.remove("changing-theme"));
+  }
 
   return (
-    <button
-      onClick={toggleTheme}
-      className="p-2.5 rounded-full bg-gray-soft hover:bg-gray-medium transition-all duration-300 hover:scale-110 hover:rotate-12"
-      aria-label="Toggle theme"
-    >
-      {isDark ? (
-        <Sun size={18} className="text-foreground" />
-      ) : (
-        <Moon size={18} className="text-foreground" />
-      )}
+    <button aria-label="Toggle color theme" title="Pull to switch the light" className="lamp" onClick={toggle}>
+      <span className="shade" /><span className="bulb" /><span className="pull" />
     </button>
   );
 }

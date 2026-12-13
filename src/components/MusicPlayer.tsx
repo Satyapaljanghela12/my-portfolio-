@@ -1,51 +1,105 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Volume2, VolumeX } from "lucide-react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
-const MUSIC_URL = "/velariomusic-lofi-relaxing-598427.mp3";
+type Sound = "on" | "muted" | "blocked";
+const Music = createContext<{
+  syncTrack: (intro: boolean, timeline?: Animation, restart?: boolean) => (()=>void) | undefined;
+  sound: Sound;
+  setSound: React.Dispatch<React.SetStateAction<Sound>>;
+  paused: boolean;
+  setPaused: (paused: boolean) => void;
+} | null>(null);
 
-export default function MusicPlayer() {
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState(true);
+export function useMusic() {
+  const music = useContext(Music);
+  if (!music) throw new Error("Music controls need a MusicProvider");
+  return music;
+}
 
-  // Auto-play on mount
+export function MusicProvider({ children }: { children: React.ReactNode }) {
+  const audio = useRef<HTMLAudioElement>(null);
+  const [sound, setSound] = useState<Sound>("on");
+  const [paused, setPaused] = useState(false);
+
+  const syncTrack = useCallback((intro: boolean, timeline?: Animation, restart = false) => {
+    const player = audio.current;
+    if (!player) return;
+    player.volume = intro ? .8 : .28;
+    if (restart) player.currentTime = 0;
+    if (!intro || !timeline || paused || sound !== "on") return;
+
+    // Catch up if the first playback needed a tap or the browser was buffering.
+    const sync = () => {
+      if (!player.readyState || player.seeking || player.ended) return;
+      const elapsed = Number(timeline.currentTime) / 1000;
+      const tolerance = player.paused ? .1 : .5;
+      if (elapsed < player.duration - .25 && Math.abs(player.currentTime - elapsed) > tolerance) {
+        player.currentTime = elapsed;
+      }
+    };
+    sync();
+    player.addEventListener("playing", sync);
+    player.addEventListener("timeupdate", sync);
+    return () => {
+      player.removeEventListener("playing", sync);
+      player.removeEventListener("timeupdate", sync);
+    };
+  }, [paused, sound]);
+
+  // A single loop keeps its position when the opening credits are skipped.
   useEffect(() => {
-    const audio = audioRef.current;
-    if (audio) {
-      audio.volume = 0.3;
-      audio.play().catch(() => setPlaying(false));
+    const player = audio.current;
+    if (!player) return;
+    if (paused || sound === "muted") {
+      player.pause();
+      return;
     }
-  }, []);
-
-  const toggle = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (playing) {
-      audio.pause();
-    } else {
-      audio.volume = 0.3;
-      audio.play().catch(() => {});
+    if (sound === "blocked") {
+      // Some browsers require play() to run inside a user gesture.
+      const unlock = (event: MouseEvent | KeyboardEvent) => {
+        if (event.target instanceof Element && event.target.closest(".music")) return;
+        if (event instanceof KeyboardEvent && (event.repeat || event.ctrlKey || event.metaKey || event.altKey)) return;
+        player.play().then(() => {
+          setSound(value => value === "blocked" ? "on" : value);
+        }).catch(() => {
+          // Keep listening if the browser didn't accept this gesture.
+        });
+      };
+      document.addEventListener("click", unlock, true);
+      document.addEventListener("keydown", unlock, true);
+      return () => {
+        document.removeEventListener("click", unlock, true);
+        document.removeEventListener("keydown", unlock, true);
+      };
     }
-    setPlaying(!playing);
-  };
+    let cancelled = false;
+    player.play().catch(() => {
+      if (!cancelled) setSound("blocked");
+    });
+    return () => {
+      cancelled = true;
+      player.pause();
+    };
+  }, [paused, sound]);
 
   return (
-    <>
-      <audio ref={audioRef} src={MUSIC_URL} loop preload="none" />
-      <motion.button
-        onClick={toggle}
-        aria-label={playing ? "Mute music" : "Unmute music"}
-        className="fixed bottom-6 right-6 z-50 w-10 h-10 rounded-full bg-background border border-gray-medium/60 shadow-md flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground/40 transition-colors duration-200"
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 1.5, duration: 0.4, type: "spring", stiffness: 120 }}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-      >
-        {playing ? <Volume2 size={16} /> : <VolumeX size={16} />}
-      </motion.button>
-    </>
+    <Music.Provider value={{ syncTrack, sound, setSound, paused, setPaused }}>
+      <audio ref={audio} src="/prologue.mp3" loop preload="auto" />
+      {children}
+    </Music.Provider>
+  );
+}
+
+export default function MusicPlayer({ text = false }: { text?: boolean }) {
+  const { sound, setSound } = useMusic();
+  const playing = sound === "on";
+  const label = playing ? "Pause music" : "Play music";
+  return (
+    <button className="music" onClick={() => setSound(playing ? "muted" : "on")}
+      aria-label={label} title={label} aria-pressed={playing}>
+      <span className="waveform" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+      {text && (playing ? "Pause" : "Play")}
+    </button>
   );
 }

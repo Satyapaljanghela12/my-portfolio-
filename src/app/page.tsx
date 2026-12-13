@@ -1,31 +1,33 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Services from "@/components/Services";
-import TechStack from "@/components/TechStack";
 import Projects from "@/components/Projects";
-import Content from "@/components/Content";
+import About from "@/components/About";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import MusicPlayer from "@/components/MusicPlayer";
+import Intro from "@/components/Intro";
+import LightPlay from "@/components/LightPlay";
+import Cat from "@/components/Cat";
+import ScrollEffects from "@/components/ScrollEffects";
+import { MusicProvider } from "@/components/MusicPlayer";
 
 export default function Home() {
   return (
-    <>
+    <MusicProvider>
+      <a className="skip" href="#hero">Skip to content</a>
+      <LightPlay />
       <Navbar />
-      <main className="flex min-h-screen flex-col items-center justify-between">
+      <main>
         <Hero />
-        <About />
-        <Services />
-        <TechStack />
         <Projects />
-        <Content />
+        <About />
         <Experience />
         <Contact />
       </main>
       <Footer />
-      <MusicPlayer />
-    </>
+      <Cat />
+      <Intro />
+      <ScrollEffects />
+    </MusicProvider>
   );
 }

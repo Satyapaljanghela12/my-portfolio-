@@ -1,48 +1,38 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Unbounded } from "next/font/google";
 import "./globals.css";
+import "./motion.css";
 
-const jakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-jakarta-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const sans = Geist({ variable: "--font-geist", subsets: ["latin"] });
+const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const display = Unbounded({ variable: "--font-display", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Satyapal Janghela | Full Stack Developer",
-  description: "Portfolio of Satyapal Janghela, a Full Stack Developer building scalable web applications.",
+  description: "From an in-browser IDE to farm management and animal rescue. Web applications by Satyapal Janghela, a full stack developer in Bhopal, India.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${jakartaSans.variable} ${geistMono.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${sans.variable} ${mono.variable} ${display.variable} antialiased`}
+      suppressHydrationWarning
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                const theme = localStorage.getItem('theme');
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                if (theme === 'dark' || (!theme && prefersDark)) {
-                  document.documentElement.classList.add('dark');
-                }
-              })();
-            `,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{
+          __html: `try {
+            const root = document.documentElement;
+            root.classList.toggle('light', localStorage.getItem('theme') === 'light');
+            if (location.pathname === '/' && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              root.classList.add('opening');
+              setTimeout(() => root.classList.remove('opening'), 5500);
+            }
+          } catch {}`,
+        }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
